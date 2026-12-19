@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#131418">
+
+    <title>Gemini Voice Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="app" id="app">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-header">
+
+                <div class="brand">
+                    <span class="brand-mark">✦</span>
+                    <span class="brand-name">Gemini Voice</span>
+                </div>
+
+                <button type="button"
+                        class="icon-btn"
+                        id="sidebar-close"
+                        aria-label="Close sidebar">✕</button>
+
+            </div>
+
+            <button type="button"
+                    class="new-chat"
+                    id="new-chat-btn">
+                <span class="new-chat-icon">＋</span>
+                New chat
+            </button>
+
+            <div class="sidebar-section">
+
+                <p class="sidebar-label">Chats</p>
+
+                <div class="chat-list"
+                     id="chat-list">
+                </div>
+
+            </div>
+
+            <div class="sidebar-footer">
+                Speech Recognition + Gemini AI
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay"
+             id="sidebar-overlay"></div>
+
+
+        <!-- Main chat -->
+
+        <main class="chat">
+
+            <header class="topbar">
+
+                <button type="button"
+                        class="icon-btn"
+                        id="sidebar-open"
+                        aria-label="Open sidebar">☰</button>
+
+                <div class="topbar-title">
+                    <span class="topbar-mark">✦</span>
+                    Gemini Voice Assistant
+                </div>
+
+                <div class="topbar-actions">
+
+                    <div class="theme-switch"
+                         role="group"
+                         aria-label="Colour theme">
+
+                        <button type="button"
+                                class="theme-btn"
+                                id="theme-light"
+                                aria-pressed="false">
+                            ☀️ Light
+                        </button>
+
+                        <button type="button"
+                                class="theme-btn"
+                                id="theme-dark"
+                                aria-pressed="true">
+                            🌙 Dark
+                        </button>
+
+                        <button type="button"
+                                class="theme-btn"
+                                id="theme-night"
+                                aria-pressed="false">
+                            🌑 Night
+                        </button>
+
+                    </div>
+
+                    <select id="language-select"
+                            aria-label="Voice language">
+
+                        <option value="en-IN">
+                            English (India)
+                        </option>
+
+                        <option value="en-US">
+                            English (US)
+                        </option>
+
+                        <option value="ta-IN">
+                            Tamil
+                        </option>
+
+                        <option value="hi-IN">
+                            Hindi
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </header>
+
+
+            <div class="chat-scroll"
+                 id="chat-box"
+                 role="log"
+                 aria-live="polite"
+                 aria-atomic="true">
+
+                <div class="chat-actions"
+                     id="chat-actions">
+
+                    <input type="checkbox"
+                           id="voice-toggle"
+                           class="voice-state-input"
+                           aria-label="Voice response"
+                           checked>
+
+                    <span id="voice-status"
+                          class="voice-status"
+                          role="status">
+                        Ready to listen
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <form class="composer"
+                  id="chat-form">
+
+                <div class="composer-inner">
+
+                    <button type="button"
+                            id="mic-btn"
+                            title="Speak"
+                            aria-label="Start or stop microphone"
+                            aria-pressed="false">
+
+                        <svg width="19"
+                             height="19"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                            <line x1="12" x2="12" y1="19" y2="22" />
+                        </svg>
+
+                    </button>
+
+                    <input type="text"
+                           id="user-input"
+                           placeholder="Message Gemini..."
+                           aria-label="Your message"
+                           maxlength="10000"
+                           autocomplete="off">
+
+                    <button type="submit"
+                            id="send-btn"
+                            aria-label="Send message">
+
+                        <svg width="17"
+                             height="17"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2.4"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M12 19V5" />
+                            <path d="m5 12 7-7 7 7" />
+                        </svg>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <footer>
+                Gemini Voice Assistant · Speech Recognition + Gemini AI
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+
+</html>
